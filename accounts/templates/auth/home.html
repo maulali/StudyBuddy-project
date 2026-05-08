@@ -1,0 +1,151 @@
+{% extends "auth/base.html" %}
+
+{% block content %}
+<style>
+    /* 1. Image Slider Fix Layout */
+    #studyBuddySlider {
+        border-radius: 20px;
+        overflow: hidden;
+        margin-bottom: 30px; /* Slider aur niche ke content mein gap */
+        box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+    }
+
+    .carousel-item {
+        height: 400px; /* Slider ki height fix rakhi hai */
+        position: relative;
+    }
+
+    /* Temporary Colors jab tak aap Images nahi daalte */
+    .slider-1 { background: linear-gradient(135deg, #1e3a8a 0%, #3b82f6 100%); }
+    .slider-2 { background: linear-gradient(135deg, #0f172a 0%, #334155 100%); }
+    .slider-3 { background: linear-gradient(135deg, #1e1b4b 0%, #4338ca 100%); }
+    
+    .carousel-caption {
+        background: rgba(0, 0, 0, 0.3); /* Text readablity ke liye halka shadow */
+        border-radius: 15px;
+        padding: 20px;
+        bottom: 20%;
+    }
+
+    /* 2. Welcome Section - No Overlap */
+    .welcome-section {
+        background: white;
+        border-radius: 15px;
+        padding: 40px;
+        margin-bottom: 40px;
+        border: 1px solid #e2e8f0;
+        box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+    }
+
+    .feature-card {
+        transition: all 0.3s ease;
+        border: none;
+        border-radius: 15px;
+        box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+    }
+
+    .feature-card:hover {
+        transform: translateY(-10px);
+        box-shadow: 0 12px 20px rgba(0,0,0,0.1);
+    }
+
+    .icon-box {
+        width: 60px;
+        height: 60px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        border-radius: 12px;
+        margin-bottom: 20px;
+        font-size: 1.5rem;
+    }
+</style>
+
+<div class="container mt-4">
+    
+    <div id="studyBuddySlider" class="carousel slide" data-bs-ride="carousel">
+        <div class="carousel-indicators">
+            <button type="button" data-bs-target="#studyBuddySlider" data-bs-slide-to="0" class="active"></button>
+            <button type="button" data-bs-target="#studyBuddySlider" data-bs-slide-to="1"></button>
+            <button type="button" data-bs-target="#studyBuddySlider" data-bs-slide-to="2"></button>
+        </div>
+        <div class="carousel-inner">
+            <div class="carousel-item active slider-1">
+                <div class="carousel-caption">
+                    <h2 class="fw-bold">Level Up Your Coding</h2>
+                    <p>Organized notes for Python, Django, and Web Development.</p>
+                </div>
+            </div>
+            <div class="carousel-item slider-2">
+                <div class="carousel-caption">
+                    <h2 class="fw-bold">Smart AI Assistant</h2>
+                    <p>Clear your doubts instantly with our integrated ChatBot.</p>
+                </div>
+            </div>
+            <div class="carousel-item slider-3">
+                <div class="carousel-caption">
+                    <h2 class="fw-bold">Track Your Progress</h2>
+                    <p>Save code snippets and theory notes for quick revision.</p>
+                </div>
+            </div>
+        </div>
+        <button class="carousel-control-prev" type="button" data-bs-target="#studyBuddySlider" data-bs-slide="prev">
+            <span class="carousel-control-prev-icon"></span>
+        </button>
+        <button class="carousel-control-next" type="button" data-bs-target="#studyBuddySlider" data-bs-slide="next">
+            <span class="carousel-control-next-icon"></span>
+        </button>
+    </div>
+
+    <div class="welcome-section">
+        <div class="row align-items-center">
+            <div class="col-lg-8">
+                <h1 class="display-5 fw-bold text-dark mb-3">Welcome, {{request.user.username}}!</h1>
+                <p class="lead text-muted mb-4">Aapka personal space jahan learning aur organization ek saath milte hain. Aaj kya padhna hai?</p>
+                <div class="d-flex gap-3">
+                    <a href="{% url 'addnotes' %}" class="btn btn-primary btn-lg px-4 shadow">
+                        <i class="bi bi-plus-lg me-2"></i>New Note
+                    </a>
+                    <a href="{% url 'askgpt' %}" class="btn btn-outline-dark btn-lg px-4">
+                        <i class="bi bi-robot me-2"></i>Ask AI
+                    </a>
+                </div>
+            </div>
+            <div class="col-lg-4 d-none d-lg-block text-center">
+                <i class="bi bi-mortarboard" style="font-size: 120px; color: #cbd5e1;"></i>
+            </div>
+        </div>
+    </div>
+
+    <div class="row g-4 mb-5">
+        <div class="col-md-4">
+            <div class="card h-100 p-4 feature-card">
+                <div class="icon-box bg-primary-subtle text-primary">
+                    <i class="bi bi-code-square"></i>
+                </div>
+                <h4 class="fw-bold">Full-Stack Notes</h4>
+                <p class="text-muted small">Python se lekar React tak, saara logic ek jagah organize karein.</p>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="card h-100 p-4 feature-card">
+                <div class="icon-box bg-success-subtle text-success">
+                    <i class="bi bi-lightning-charge"></i>
+                </div>
+                <h4 class="fw-bold">Fast Retrieval</h4>
+                <p class="text-muted small">Search aur subject-wise filtering se notes dhoondna ab aur bhi aasaan.</p>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="card h-100 p-4 feature-card">
+                <div class="icon-box bg-info-subtle text-info">
+                    <i class="bi bi-file-earmark-pdf"></i>
+                </div>
+                <h4 class="fw-bold">Resource Center</h4>
+                <p class="text-muted small">PDF attachments save karein aur kabhi bhi revision ke liye access karein.</p>
+            </div>
+        </div>
+    </div>
+
+</div>
+{% endblock content %}

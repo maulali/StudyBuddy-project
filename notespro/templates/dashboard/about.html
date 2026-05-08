@@ -1,0 +1,111 @@
+{% extends "auth/base.html" %}
+
+{% block content %}
+<style>
+    .about-header {
+        background: linear-gradient(135deg, #1e3a8a 0%, #1e1b4b 100%);
+        color: white;
+        padding: 80px 0;
+        border-radius: 20px;
+        margin-bottom: 50px;
+        text-align: center;
+    }
+    .mission-card {
+        border: none;
+        border-left: 5px solid #ffca28;
+        background-color: white;
+        box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+    }
+    .feature-icon-circle {
+        width: 50px;
+        height: 50px;
+        background: #f1f5f9;
+        color: #1e3a8a;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        border-radius: 50%;
+        margin-bottom: 15px;
+        font-size: 1.2rem;
+    }
+    .dev-img {
+        width: 150px;
+        height: 150px;
+        border-radius: 50%;
+        object-fit: cover;
+        border: 4px solid #ffca28;
+        margin-bottom: 15px;
+    }
+</style>
+
+<div class="container">
+    <div class="about-header shadow-lg">
+        <h1 class="display-4 fw-bold">Empowering Your Learning Journey</h1>
+        <p class="lead opacity-75">StudyBuddy: Where organization and AI come together.</p>
+    </div>
+
+    <div class="row g-5">
+        <div class="col-md-7">
+            <h2 class="fw-bold mb-4">Our Mission 🚀</h2>
+            <div class="card mission-card p-4 mb-4">
+                <p class="text-muted fs-5">
+                    Our goal is to create a platform for freshers and developers where they can manage their complex coding notes, theory, and logic in a simplified way.
+                </p>
+                <p class="text-muted">
+                    Revision is crucial in the technical field, and StudyBuddy makes it effortless—whether it's Python logic or Django views.
+                </p>
+            </div>
+
+            <div class="row mt-5">
+                <div class="col-6">
+                    <div class="feature-icon-circle"><i class="bi bi-shield-check"></i></div>
+                    <h5 class="fw-bold">Secure Notes</h5>
+                    <p class="small text-muted">Your notes stay with you, always safe and private.</p>
+                </div>
+                <div class="col-6">
+                    <div class="feature-icon-circle"><i class="bi bi-lightning"></i></div>
+                    <h5 class="fw-bold">Fast Access</h5>
+                    <p class="small text-muted">Find what you need in seconds with subject-wise filters.</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-5">
+            <div class="card border-0 shadow-sm p-4 text-center bg-white rounded-4">
+                <h3 class="fw-bold mb-4">The Mind Behind It</h3>
+                <div class="bg-light-emphasis d-inline-block p-4 rounded-circle mb-3">
+                    <i class="bi bi-person-fill text-secondary" style="font-size: 80px;"></i>
+                </div>
+                <h4 class="text-primary fw-bold">{{request.user.username}}</h4>
+                <p class="badge bg-warning text-dark">Full-Stack Developer (Fresher)</p>
+                <p class="text-muted px-3">
+                    "I built this project to improve my own learning journey and to help the developer community."
+                </p>
+                <div class="d-flex justify-content-center gap-3 mt-3">
+                    <a href="#" class="btn btn-outline-primary btn-sm rounded-pill px-3">LinkedIn</a>
+                    <a href="#" class="btn btn-outline-dark btn-sm rounded-pill px-3">GitHub</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="row mt-5 pt-5 mb-5 text-center">
+        <h2 class="fw-bold mb-5">Why Choose StudyBuddy?</h2>
+        <div class="col-md-4">
+            <i class="bi bi-robot fs-1 text-primary mb-3"></i>
+            <h5 class="fw-bold">AI Assistance</h5>
+            <p class="text-muted small">A built-in AI chatbot is always ready to solve your coding doubts.</p>
+        </div>
+        <div class="col-md-4">
+            <i class="bi bi-journal-code fs-1 text-primary mb-3"></i>
+            <h5 class="fw-bold">Snippets Gallery</h5>
+            <p class="text-muted small">Save more than just text—store your code with its original formatting.</p>
+        </div>
+        <div class="col-md-4">
+            <i class="bi bi-file-earmark-pdf fs-1 text-primary mb-3"></i>
+            <h5 class="fw-bold">PDF Support</h5>
+            <p class="text-muted small">Import external resources to create a complete study hub.</p>
+        </div>
+    </div>
+</div>
+{% endblock content %}

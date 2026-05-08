@@ -1,0 +1,116 @@
+{% extends "auth/base.html" %}
+
+{% block content %}
+<style>
+    .ai-container {
+        max-width: 800px;
+        margin: 50px auto;
+        padding: 20px;
+    }
+    .ai-card {
+        background: white;
+        border-radius: 20px;
+        border: none;
+        box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        overflow: hidden;
+    }
+    .ai-header {
+        background: linear-gradient(135deg, #1e3a8a 0%, #1e1b4b 100%);
+        color: white;
+        padding: 30px;
+        text-align: center;
+    }
+    .ai-body {
+        padding: 40px;
+    }
+    .chat-box {
+        background: #f8fafc;
+        border-radius: 15px;
+        padding: 20px;
+        margin-bottom: 30px;
+        border-left: 5px solid #ffca28;
+        min-height: 100px;
+    }
+    .input-group-ai {
+        position: relative;
+        display: flex;
+        gap: 10px;
+    }
+    .ai-input {
+        border-radius: 12px !important;
+        padding: 15px 20px;
+        border: 2px solid #e2e8f0;
+        transition: all 0.3s;
+    }
+    .ai-input:focus {
+        border-color: #1e3a8a;
+        box-shadow: none;
+    }
+    .btn-ai-submit {
+        background: #1e3a8a;
+        color: white;
+        border-radius: 12px;
+        padding: 0 30px;
+        font-weight: 600;
+        transition: all 0.3s;
+    }
+    .btn-ai-submit:hover {
+        background: #1e1b4b;
+        color: white;
+        transform: translateY(-2px);
+    }
+    .ai-badge {
+        font-size: 0.7rem;
+        letter-spacing: 1px;
+        text-transform: uppercase;
+        background: rgba(255, 202, 40, 0.2);
+        color: #856404;
+        padding: 5px 12px;
+        border-radius: 50px;
+        margin-bottom: 10px;
+        display: inline-block;
+    }
+</style>
+
+<div class="container ai-container">
+    <div class="ai-card">
+        <div class="ai-header">
+            <i class="bi bi-robot fs-1 mb-2"></i>
+            <h2 class="fw-bold mb-0">StudyBuddy AI</h2>
+            <p class="opacity-75 mb-0 small">Powered by LangChain & Groq</p>
+        </div>
+
+        <div class="ai-body">
+            {% if answer %}
+            <div class="ai-response-area">
+                <span class="ai-badge fw-bold">AI Assistant</span>
+                <div class="chat-box">
+                    <p class="mb-0 text-dark" style="line-height: 1.6;">{{answer}}</p>
+                </div>
+            </div>
+            {% else %}
+            <div class="text-center mb-5 text-muted">
+                <p>Hello! I am your AI assistant. Ask me anything about your notes or coding doubts.</p>
+            </div>
+            {% endif %}
+
+            <form action="" method="post">
+                {% csrf_token %}
+                <div class="input-group-ai">
+                    <input type="text" name="question" class="form-control ai-input" 
+                           placeholder="Type your question here..." required autocomplete="off">
+                    <button type="submit" class="btn btn-ai-submit">
+                        <i class="bi bi-send-fill me-2"></i>Ask
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+    
+    <div class="text-center mt-4">
+        <a href="{% url 'home' %}" class="text-muted text-decoration-none small">
+            <i class="bi bi-arrow-left"></i> Back to Dashboard
+        </a>
+    </div>
+</div>
+{% endblock content %}

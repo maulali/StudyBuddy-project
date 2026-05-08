@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI Note Summary</title>
+
+<style>
+
+body{
+    font-family: Arial, Helvetica, sans-serif;
+    background:#f5f0ff;
+    margin:0;
+    padding:40px;
+    display:flex;
+    justify-content:center;
+}
+
+.container{
+    width:750px;
+}
+
+.header{
+    text-align:center;
+    margin-bottom:30px;
+}
+
+.header h1{
+    color:#6a5acd;
+}
+
+.card{
+    background:white;
+    padding:30px;
+    border-radius:12px;
+    box-shadow:0 6px 15px rgba(0,0,0,0.1);
+    margin-bottom:25px;
+}
+
+.title{
+    font-size:26px;
+    font-weight:bold;
+    color:#5b4db2;
+    margin-bottom:10px;
+}
+
+.content{
+    font-size:16px;
+    line-height:1.7;
+    color:#444;
+}
+
+.summary-box{
+    background:#efe8ff;
+    padding:20px;
+    border-radius:10px;
+    border-left:6px solid #8a7dff;
+}
+
+.summary-title{
+    font-size:20px;
+    font-weight:bold;
+    margin-bottom:10px;
+    color:#5b4db2;
+}
+
+.summary{
+    font-size:16px;
+    color:#333;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="container">
+
+<div class="header">
+<h1>AI Summary</h1>
+<p>Automatically generated summary of your note</p>
+</div>
+
+<div class="card">
+<div class="title">{{note.title}}</div>
+</div>
+
+<div class="card summary-box">
+<div class="summary-title">Generated Summary</div>
+<div class="summary">
+    {{summary|linebreaksbr}}
+</div>
+</div>
+
+<a href="{% url 'home'  %}">Back To Home</a>
+
+</div>
+
+</body>
+</html>

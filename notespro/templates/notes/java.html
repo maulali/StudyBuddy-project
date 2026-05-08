@@ -1,0 +1,159 @@
+{% extends "auth/base.html" %}
+
+{% block content %}
+<style>
+    /* Page Heading Style */
+    .subject-header {
+        background: linear-gradient(135deg, #1e3a8a 0%, #1e1b4b 100%);
+        color: white;
+        padding: 40px;
+        border-radius: 20px;
+        margin-bottom: 40px;
+        box-shadow: 0 10px 25px rgba(30, 58, 138, 0.15);
+    }
+
+    .subject-title {
+        color: #ffca28; /* Gold Color */
+        letter-spacing: 2px;
+        text-transform: uppercase;
+        font-weight: 800;
+    }
+
+    /* Note Card Enhancements */
+    .note-card {
+        border: none;
+        border-radius: 18px;
+        transition: all 0.3s ease;
+        background: white;
+        border-bottom: 4px solid transparent;
+    }
+
+    .note-card:hover {
+        transform: translateY(-10px);
+        box-shadow: 0 15px 30px rgba(0,0,0,0.1) !important;
+        border-bottom: 4px solid #ffca28;
+    }
+
+    .code-snippet {
+        background: #0f172a; /* Darker Navy */
+        color: #38bdf8; /* Soft Blue for code */
+        padding: 15px;
+        border-radius: 12px;
+        font-family: 'Fira Code', 'Courier New', monospace;
+        font-size: 0.8rem;
+        border-left: 4px solid #ffca28;
+    }
+
+    .btn-xs {
+        padding: 0.35rem 0.6rem;
+        font-size: 0.75rem;
+        border-radius: 8px;
+        font-weight: 600;
+    }
+
+    .badge-date {
+        background-color: #f1f5f9;
+        color: #475569;
+        font-weight: 600;
+        border-radius: 8px;
+    }
+
+    /* AI Button Glow */
+    .btn-ai {
+        background: linear-gradient(45deg, #ffca28, #f59e0b);
+        border: none;
+        color: #1e3a8a !important;
+    }
+</style>
+
+<div class="container py-4">
+    
+    <div class="subject-header d-flex flex-column flex-md-row justify-content-between align-items-center">
+        <div>
+            <nav aria-label="breadcrumb">
+                <ol class="breadcrumb mb-2">
+                    <li class="breadcrumb-item"><a href="{% url 'home' %}" class="text-light opacity-75 text-decoration-none">Home</a></li>
+                    <li class="breadcrumb-item active text-light" aria-current="page">Notes</li>
+                </ol>
+            </nav>
+            <h1 class="subject-title m-0 h2">{{ subject }} DASHBOARD</h1>
+            <p class="mb-0 opacity-75">All your saved notes and code snippets are organized here.</p>
+        </div>
+        
+        <div class="d-flex gap-2 mt-3 mt-md-0">
+            <a href="{% url 'addnotes' %}" class="btn btn-light fw-bold text-primary rounded-pill px-4 shadow-sm">
+                <i class="bi bi-plus-circle-fill me-2"></i>Add New Note
+            </a>
+        </div>
+    </div>
+
+    <div class="row row-cols-1 row-cols-md-2 row-cols-lg-3 g-4">
+        {% for note in notes %}
+        <div class="col">
+            <div class="card h-100 shadow-sm note-card p-2">
+                <div class="card-body">
+                    <div class="d-flex justify-content-between align-items-start mb-3">
+                        <span class="badge badge-date py-2 px-3 shadow-sm">
+                            <i class="bi bi-calendar3 me-1"></i> {{ note.created_at|date:"d M, Y" }}
+                        </span>
+                        <div class="dropdown">
+                            <i class="bi bi-three-dots-vertical text-muted cursor-pointer" data-bs-toggle="dropdown"></i>
+                            <ul class="dropdown-menu dropdown-menu-end shadow border-0">
+                                <li><a class="dropdown-item text-success" href="{% url 'update' note.id %}"><i class="bi bi-pencil me-2"></i>Edit</a></li>
+                                <li><a class="dropdown-item text-danger" href="{% url 'delete' note.id %}" onclick="return confirm('Are you sure you want to delete this?')"><i class="bi bi-trash me-2"></i>Delete</a></li>
+                            </ul>
+                        </div>
+                    </div>
+                    
+                    <h5 class="card-title fw-bold text-dark text-truncate mb-2" title="{{ note.title }}">
+                        {{ note.title }}
+                    </h5>
+                    
+                    <p class="card-text text-secondary small mb-3" style="line-height: 1.6;">
+                        {{ note.content|truncatechars:120 }}
+                    </p>
+
+                    {% if note.code_content %}
+                    <div class="mb-3">
+                        <label class="small fw-bold text-muted mb-1"><i class="bi bi-code-slash"></i> Logic Snippet:</label>
+                        <pre class="code-snippet mb-0"><code>{{ note.code_content|truncatechars:100 }}</code></pre>
+                    </div>
+                    {% endif %}
+                </div>
+                
+                <div class="card-footer bg-transparent border-0 pt-0 pb-3">
+                    <div class="d-flex justify-content-between align-items-center mb-3">
+                        {% if note.pdf_file %}
+                            <a href="{{ note.pdf_file.url }}" target="_blank" class="btn btn-xs btn-outline-danger shadow-sm">
+                                <i class="bi bi-file-earmark-pdf-fill"></i> View PDF
+                            </a>
+                        {% else %}
+                            <span class="text-muted opacity-50 small"><i class="bi bi-slash-circle"></i> No PDF</span>
+                        {% endif %}
+                        
+                        <button class="btn btn-xs btn-outline-primary shadow-sm px-3">
+                            Read Full <i class="bi bi-arrow-right ms-1"></i>
+                        </button>
+                    </div>
+
+                    <div class="d-grid gap-2">
+                        <a href="#" class="btn btn-xs btn-ai fw-bold shadow-sm">
+                            <i class="bi bi-stars"></i> GET AI SUMMARY
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+        {% empty %}
+        <div class="col-12 text-center py-5">
+            <div class="bg-white p-5 rounded-4 shadow-sm">
+                <i class="bi bi-journal-x display-1 text-muted opacity-25"></i>
+                <h3 class="mt-4 fw-bold text-secondary">No notes found yet!</h3>
+                <p class="text-muted">Start your learning journey by adding your first {{ subject }} note.</p>
+                <a href="{% url 'addnotes' %}" class="btn btn-primary rounded-pill px-5">Add My First Note</a>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+</div>
+{% endblock content %}

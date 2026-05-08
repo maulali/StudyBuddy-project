@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>My Notes</title>
+
+<style>
+
+body {
+  margin: 0;
+  font-family: Arial, Helvetica, sans-serif;
+  background: #f3e8ff;
+}
+
+/* HEADER */
+.header {
+  background: #7c3aed;
+  color: white;
+  padding: 20px;
+  text-align: center;
+  font-size: 24px;
+  font-weight: bold;
+}
+
+/* CONTAINER */
+.container {
+  padding: 40px;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 25px;
+}
+
+/* NOTE CARD */
+.note-card {
+  background: white;
+  padding: 20px;
+  border-radius: 10px;
+  box-shadow: 0 6px 15px rgba(0,0,0,0.1);
+  transition: 0.2s;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.note-card:hover {
+  transform: translateY(-5px);
+}
+
+/* TITLE */
+.note-title {
+  font-size: 18px;
+  font-weight: bold;
+  color: #5b21b6;
+  margin-bottom: 10px;
+}
+
+/* CONTENT */
+.note-content {
+  color: #444;
+  margin-bottom: 15px;
+  flex-grow: 1;
+}
+
+/* BUTTONS */
+.actions {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  margin-top: auto;
+}
+
+.actions a {
+  flex: 1;
+  text-align: center;
+  padding: 6px 12px;
+  border-radius: 5px;
+  text-decoration: none;
+  font-size: 14px;
+  font-weight: bold;
+}
+
+/* INDIVIDUAL BUTTON COLORS */
+.edit-btn {
+  background: #7c3aed;
+  color: white;
+}
+
+.delete-btn {
+  background: #ef4444;
+  color: white;
+}
+
+.summary-btn {
+  background: #10b981;
+  color: white;
+}
+
+/* HOVER EFFECTS */
+.edit-btn:hover {
+  background: #6d28d9;
+}
+
+.delete-btn:hover {
+  background: #dc2626;
+}
+
+.summary-btn:hover {
+  background: #059669;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="header">
+  My Notes
+</div>
+
+
+<div class="container">
+
+{% for note in notes %}
+
+  <div class="note-card">
+
+    <div class="note-title">
+      <p>Title : {{ note.title }}</p>
+    </div>
+ 
+    <div class="note-title">
+      <p>Subject Name : {{ note.subjectname }}</p>
+    </div>
+
+    <div class="note-content">
+      <p>Notes Content : {{ note.content }}</p>
+    </div>
+
+    <div class="actions">
+      <a href="{% url 'update' note.id %}" class="edit-btn">Edit</a>
+      <a href="{% url 'delete' note.id %}" class="delete-btn">Delete</a>
+      <a href="{% url 'summary' note.id %}" class="summary-btn">Summarizer</a>
+    </div>
+
+  </div>
+
+{% empty %}
+  <p>No notes available</p>
+{% endfor %}
+
+</div>
+
+<a href="{% url 'home' %}">Back To AddNotes</a> 
+
+</body>
+</html>
